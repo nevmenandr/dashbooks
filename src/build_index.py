@@ -9,7 +9,7 @@ from db import (init_db, init_progress, set_progress,
 
 # ========== Конфигурация ==========
 LIBRARY_PATH = "./root"
-MODEL_NAME = "TaylorAI/bge-micro-v2"
+MODEL_NAME = "deepvk/USER2-base"
 MAX_CHARS = 1500
 PREVIEW_LEN = 200
 
@@ -125,7 +125,7 @@ def main():
 
         file_name = os.path.basename(path)
         for idx, ch in enumerate(chunks):
-            vec = model.encode([ch], normalize_embeddings=True)[0]
+            vec = model.encode([ch], prompt_name="search_document", normalize_embeddings=True)[0]
             insert_chunk(
                 conn, path, file_name, idx, ch,
                 ch[:PREVIEW_LEN].replace("\n", " "), len(ch),
